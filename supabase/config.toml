@@ -1,0 +1,45 @@
+# Supabase local & Edge Functions configuration for MEDICARE
+project_id = "medicare-ai-appointment"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[auth]
+enabled = true
+site_url = "https://ais-dev-3q6jhdp4o55hjsnt7h6muj-939733084221.asia-northeast1.run.app"
+additional_redirect_urls = [
+  "https://ais-dev-3q6jhdp4o55hjsnt7h6muj-939733084221.asia-northeast1.run.app/**",
+  "https://ais-pre-3q6jhdp4o55hjsnt7h6muj-939733084221.asia-northeast1.run.app/**",
+  "http://localhost:3000/**",
+  "https://localhost:3000/**"
+]
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+# Configure Twilio / MSG91 in Supabase Dashboard > Authentication > Providers > Phone
+# or via CLI environment variables below for local Supabase:
+[auth.sms.twilio]
+enabled = true
+account_sid = "env(TWILIO_ACCOUNT_SID)"
+message_service_sid = "env(TWILIO_MESSAGE_SERVICE_SID)"
+auth_token = "env(TWILIO_AUTH_TOKEN)"
+
+[auth.external.google]
+enabled = true
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false
+
+[functions]
+# Secrets must be configured via `supabase secrets set` (never committed here)

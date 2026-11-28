@@ -1,0 +1,6 @@
+{
+  "name": "MEDICARE — AI Appointment Care",
+  "description": "Multilingual AI Appointment Booking Platform for clinics and patients with real-time slot safety, voice booking, Razorpay checkout, and plug-and-play clinic integrations.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
